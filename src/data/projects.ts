@@ -41,7 +41,7 @@ export interface Project {
     summary: string
     scope: 'release' | 'current-source'
   }
-  tourUrl?: string
+  tourUrl: string
   captureCommit: string
   boundary: string
   accent: 'blue' | 'green' | 'rust'
@@ -207,6 +207,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/iTao-AI/night-voyager',
     releaseUrl: 'https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6',
     releaseLabel: 'v0.1.6',
+    tourUrl: 'https://itao-ai.github.io/night-voyager/',
     publicSource: {
       commit: 'd11d31808e5a5c7d16d55350d6e6e4cd98c89422',
       guidePath: 'docs/operations/customer-revision-recovery.md',
@@ -292,6 +293,7 @@ export const projects: Project[] = [
     releaseUrl:
       'https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7',
     releaseLabel: 'v0.1.7',
+    tourUrl: 'https://itao-ai.github.io/multimodal-knowledge-engine/',
     publicSource: {
       commit: 'a7112a41727f27d6908191c63d5e1fe6f86f0510',
       guidePath: 'docs/how-to/view-compiled-library.md',

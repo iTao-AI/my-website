@@ -54,6 +54,7 @@ const expectedProjects = [
     slug: 'decision-research-agent',
     title: 'Decision Research Agent',
     githubUrl: 'https://github.com/iTao-AI/decision-research-agent',
+    tourUrl: 'https://itao-ai.github.io/decision-research-agent/',
     releaseUrl:
       'https://github.com/iTao-AI/decision-research-agent/releases/tag/v0.2.2',
     releaseLabel: 'v0.2.2',
@@ -81,6 +82,7 @@ const expectedProjects = [
     slug: 'night-voyager',
     title: 'Night Voyager',
     githubUrl: 'https://github.com/iTao-AI/night-voyager',
+    tourUrl: 'https://itao-ai.github.io/night-voyager/',
     releaseUrl: 'https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6',
     releaseLabel: 'v0.1.6',
     captureCommit: 'd11d31808e5a5c7d16d55350d6e6e4cd98c89422',
@@ -107,6 +109,7 @@ const expectedProjects = [
     slug: 'multimodal-knowledge-engine',
     title: 'Multimodal Knowledge Engine',
     githubUrl: 'https://github.com/iTao-AI/multimodal-knowledge-engine',
+    tourUrl: 'https://itao-ai.github.io/multimodal-knowledge-engine/',
     releaseUrl:
       'https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7',
     releaseLabel: 'v0.1.7',
@@ -153,6 +156,7 @@ const checks = [
     [`${project.title} canonical title exists`, () => projectsText.includes(`title: '${project.title}'`)],
     [`${project.title} GitHub URL exists`, () => projectsText.includes(project.githubUrl)],
     [`${project.title} Release URL exists`, () => projectsText.includes(project.releaseUrl)],
+    [`${project.title} public tour URL exists`, () => projectsText.includes(project.tourUrl)],
     [`${project.title} stable Release label exists`, () => projectsText.includes(project.releaseLabel)],
     [`${project.title} capture commit exists`, () => projectsText.includes(project.captureCommit)],
     [

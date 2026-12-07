@@ -25,11 +25,9 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             <a className="button button--primary" href={project.githubUrl} target="_blank" rel="noreferrer">
               查看 GitHub
             </a>
-            {project.tourUrl && (
-              <a className="button button--secondary" href={project.tourUrl} target="_blank" rel="noreferrer">
-                打开在线导览
-              </a>
-            )}
+            <a className="button button--secondary" href={project.tourUrl} target="_blank" rel="noreferrer">
+              打开在线导览
+            </a>
             <a className="button button--secondary" href={project.releaseUrl} target="_blank" rel="noreferrer">
               Release {project.releaseLabel}
             </a>

@@ -86,8 +86,8 @@ export function ProductPreviews() {
       </div>
 
       <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 px-2 text-[0.81rem] font-semibold">
-        <a className={`inline-flex min-h-11 items-center hover:underline ${theme.text}`} href={preview.guide.url}
-          target="_blank" rel="noreferrer">{preview.guide.label} ↗</a>
+        <a className={`inline-flex min-h-11 items-center hover:underline ${theme.text}`} href={preview.product.tourUrl}
+          target="_blank" rel="noreferrer">{preview.guideLabel} ↗</a>
         <a className="inline-flex min-h-11 items-center text-[#303d34] hover:underline"
           href={`#/projects/${preview.product.slug}`}>查看案例与实现 <span aria-hidden="true" className="ml-1">→</span></a>
       </div>

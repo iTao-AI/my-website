@@ -18,7 +18,7 @@ interface ProductPreview {
   product: (typeof projects)[number]
   theme: 'moss' | 'ocean' | 'indigo'
   question: string
-  guide: { label: string; url: string }
+  guideLabel: string
   stages: readonly [PreviewStage, ...PreviewStage[]]
 }
 
@@ -28,7 +28,7 @@ export const productPreviews = [
     product: projects[0],
     theme: 'moss',
     question: '看板变绿，可以跳过人工复核吗？',
-    guide: { label: '打开 DRA 在线导览', url: 'https://itao-ai.github.io/decision-research-agent/' },
+    guideLabel: '打开 DRA 在线导览',
     stages: [
       {
         action: '周四初判',
@@ -66,10 +66,7 @@ export const productPreviews = [
     product: projects[2],
     theme: 'ocean',
     question: '找到一条资料后，还能回到原位置吗？',
-    guide: {
-      label: '打开 MKE 项目指南',
-      url: 'https://github.com/iTao-AI/multimodal-knowledge-engine/tree/v0.1.7#readme',
-    },
+    guideLabel: '打开 MKE 证据体验',
     stages: [
       {
         action: '查到结果',
@@ -120,7 +117,7 @@ export const productPreviews = [
     product: projects[1],
     theme: 'indigo',
     question: '家庭提出预算后，谁来确认下一步？',
-    guide: { label: '打开 Night Voyager 走查', url: nvSource },
+    guideLabel: '打开 Night Voyager 完整回放',
     stages: [
       {
         action: '家长提出预算',
