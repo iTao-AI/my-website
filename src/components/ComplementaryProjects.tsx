@@ -61,7 +61,7 @@ export function ComplementaryProjects({ projects }: ComplementaryProjectsProps) 
       <SectionReveal className="section-heading section-heading--split">
         <div>
           <p className="section-index">Selected work</p>
-          <h2>另外两个项目，补齐业务流程与知识入口。</h2>
+          <h2>从真实界面了解咨询协作与资料回查。</h2>
         </div>
         <p>
           一个处理长期协作中的事实、路线与人工确认；一个处理本地资料进入 Agent 前的来源、发布与检索。

@@ -1,75 +1,24 @@
-import { flagshipProject } from '../data/projects'
 import { siteContent } from '../data/siteContent'
+import { ProductPreviews } from './ProductPreviews'
 
 export function Hero() {
   const { hero } = siteContent
-  const [overview, evidence] = flagshipProject.visuals
 
   return (
-    <section id="home" className="hero-section">
-      <div className="hero-layout">
-        <div className="hero-copy">
-          <p className="hero-role">
-            <span aria-hidden="true" />
-            {hero.role}
-          </p>
-          <p className="hero-name">{hero.name}</p>
-          <h1>{hero.title}</h1>
-          <p className="hero-description">{hero.description}</p>
-
+    <section id="home" className="border-b border-[#d8dcd4] bg-[radial-gradient(ellipse_at_top_right,#e6ede4,transparent_65%)]">
+      <div className="mx-auto grid w-[var(--page)] items-center gap-7 py-8 md:gap-11 md:py-12 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:py-16">
+        <div className="min-w-0 text-[#1a2820]">
+          <p className="mb-4 text-sm font-semibold text-[#3e5a4a]">{hero.name} · {hero.role}</p>
+          <h1 className="mb-4 max-w-[12em] text-[clamp(2.1rem,4.8vw,4.5rem)] leading-[1.12] font-semibold tracking-[-0.045em]">
+            {hero.title}
+          </h1>
+          <p className="mb-5 max-w-[31rem] text-[0.94rem] leading-relaxed text-[#405249] sm:text-lg">{hero.description}</p>
           <div className="hero-actions">
-            <a className="button button--primary" href="#flagship">
-              {hero.primaryAction}
-            </a>
-            <a
-              className="button button--secondary"
-              href={siteContent.contact.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {hero.secondaryAction}
-            </a>
-          </div>
-
-          <dl className="hero-proof" aria-label="作品集概览">
-            {hero.proof.map((item) => (
-              <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>
-                  <strong>{item.value}</strong>
-                  <span>{item.detail}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="hero-product-stage" aria-label="旗舰项目真实界面">
-          <div className="hero-product-stage__meta">
-            <span>01 · {flagshipProject.title}</span>
-            <span>旗舰工程项目</span>
-          </div>
-          <figure className="hero-product-stage__main">
-            <a href={overview.src} target="_blank" rel="noreferrer" aria-label={`${overview.alt}，打开原图`} title="打开原图">
-              <img
-                src={overview.src}
-                alt={overview.alt}
-                width="1600"
-                height="1000"
-                fetchPriority="high"
-              />
-            </a>
-          </figure>
-          <figure className="hero-product-stage__detail">
-            <a href={evidence.src} target="_blank" rel="noreferrer" aria-label={`${evidence.alt}，打开原图`} title="打开原图">
-              <img src={evidence.src} alt={evidence.alt} width="1600" height="1000" loading="lazy" />
-            </a>
-          </figure>
-          <div className="hero-product-stage__caption">
-            <strong>从研究问题到方案比较与报告</strong>
-            <span>看推荐方案，读支持资料，继续核对每条结论。</span>
+            <a className="button button--primary" href="#experience">{hero.primaryAction}</a>
+            <a className="button button--secondary" href="#about">{hero.secondaryAction}</a>
           </div>
         </div>
+        <ProductPreviews />
       </div>
     </section>
   )

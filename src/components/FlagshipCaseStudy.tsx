@@ -46,7 +46,7 @@ export function FlagshipCaseStudy({ project }: FlagshipCaseStudyProps) {
         </div>
 
         <div className="flagship-stage">
-          <div className="flagship-stage__controls" aria-label="研究流程状态">
+          <div className="flagship-stage__controls" aria-label="调查流程状态">
             {project.actions.map((action, index) => (
               <button
                 key={action}
@@ -61,13 +61,7 @@ export function FlagshipCaseStudy({ project }: FlagshipCaseStudyProps) {
           </div>
 
           <div className="flagship-stage__surface" aria-live="polite">
-            <ProjectImage key={activeVisual.src} visual={activeVisual} eager={activeIndex === 0} />
-            {activeVisual.state === 'blocked' ? (
-              <p className="flagship-stage__note flagship-stage__note--blocked">
-                <strong>本次报告暂不交付。</strong>
-                <span>缺口仍然可见，不用完整语气掩盖不确定性。</span>
-              </p>
-            ) : null}
+            <ProjectImage key={activeVisual.src} visual={activeVisual} />
           </div>
         </div>
       </SectionReveal>

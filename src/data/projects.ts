@@ -3,6 +3,8 @@ export type ProjectVisualState = 'overview' | 'normal' | 'blocked'
 export interface ProjectVisual {
   src: string
   alt: string
+  width?: number
+  height?: number
   caption: string
   state: ProjectVisualState
 }
@@ -37,7 +39,9 @@ export interface Project {
     commit: string
     guidePath: string
     summary: string
+    scope: 'release' | 'current-source'
   }
+  tourUrl: string
   captureCommit: string
   boundary: string
   accent: 'blue' | 'green' | 'rust'
@@ -45,90 +49,92 @@ export interface Project {
 
 const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
-export const publicFactsCheckedOn = '2026-11-08'
+export const publicFactsCheckedOn = '2026-12-07'
 
 export const projects: Project[] = [
   {
     slug: 'decision-research-agent',
     title: 'Decision Research Agent',
-    eyebrow: '旗舰工程项目 · 研究与交付',
-    headline: '把研究问题，整理成能回查来源的方案比较与报告。',
+    eyebrow: '业务调查案头 · Vision Desk',
+    headline: '现场记录不断补齐，业务判断跟着更新。',
     summary:
-      '面向多轮、多来源研究，组织资料收集、方案比较与报告交付。以客服试点选型为例，既能看到推荐方案，也能打开关键结论对应的支持资料与完整报告。',
-    role: '独立设计并实现研究编排、工具接入、来源引用、后端接口与报告阅读界面。',
-    actions: ['比较方案', '回查来源', '查看待确认项'],
+      '面向 FDE 和业务分析的调查案头。从现场记录整理业务脉络与竞争解释，为不同角色准备追问。新材料到手后重读证据，再把研判写进可编辑的交接稿。',
+    role: '我负责产品方向、范围取舍与阶段验收。Gemini 主导 Vision Desk 前端设计与实现，Codex 负责后端集成、修正和回归验收。',
+    actions: ['查看初判', '核对补件', '阅读交接稿'],
     problem:
-      '做方案比较时，读者既要知道推荐什么，也要知道依据是什么、还有哪些条件未确认。只保留最后一段回答，难以逐项核对或继续研究。',
+      '调研起步时，记录零散、不同角色的解释互相冲突。补件到了，还得知道哪项判断该改、下一次去问谁。',
     approach:
-      '先围绕研究目标确定比较维度，再调用工具收集资料，把来源片段与候选结论关联。报告阅读、来源核对与研究状态通过同一任务串起。',
+      '把材料版本、业务脉络、角色追问和结构化诊断放进同一项目，给关键环节连接可回读的原文。需要公开研究时，可将单独批准的问题交给 Decision Research。',
     humanBoundary:
-      '模型提出研究方向和工具请求，应用服务负责执行与记录。需要复核时，由人工决定是否允许交付。引用绑定用于回查原文片段，证据是否经人工核实另行记录。',
+      '操作者按版本授权模型读取材料，核查建议并维护正式的业务判断和交接稿。',
     normalPath:
-      '从问题形成研究计划，经工具收集资料并整理结论；读者从报告打开对应来源，按当前审核模式确认可交付结果。',
+      '收下交班记录，提出几种解释并准备分角色访谈。补件回流后读原文，复核变化并修订下一步。',
     failurePath:
-      '资料访问未确认或依据不足时，显示缺口并保留研究状态和已有资料，等待进一步核对。',
+      '来源不足或互相冲突时，先保留未决事项和证据，继续核查。模型候选可能外推，采纳前由操作者核证。',
     personalWork: [
-      '设计研究任务、Evidence、审核与交付之间的状态关系',
-      '实现工具调用、来源引用、失败恢复和人工复核流程',
-      '建立正常路径、证据审查和受阻恢复的确定性展示与验证',
+      '选择最值得验证的 FDE 切片，从现场调查之后的业务诊断开始',
+      '设定材料按版本授权、引用回读及人工维护工作稿的边界',
+      '以真实模型和合成盲例验收首件与补件，依据失败证据调整下一步研发',
     ],
     decisions: [
       {
-        title: 'Context 只保留当前判断真正需要的信息',
-        body: '研究目标、已有证据、待验证问题和工具结果按阶段进入上下文，避免把全部历史直接堆给模型。',
+        title: '调查围绕下一项业务决定',
+        body: '让 Agent 组织竞争解释、关键信息缺口和下一次提问。补件改变判断时保留旧的依据供回查。',
       },
       {
-        title: '工具请求与真实执行分开',
-        body: '模型负责提出调用意图，应用层负责校验参数、执行工具并把结果带回循环，权限不交给模型自行解释。',
+        title: '本地调查与公开研究各有入口',
+        body: '企业材料随版本授权留在诊断边界，单独批准的公开问题才会进入原生 Research。',
       },
       {
-        title: '交付是独立状态，不等于回答已经生成',
-        body: '应用服务根据 Evidence、引用和对应审核条件决定能否交付，控制台只读取这些状态；条件未满足时保留问题并等待处理。',
+        title: '交接稿由操作者维护',
+        body: '保留原文、模型候选与人工措辞之间的区别，方便核对后修订和继续跟进。',
       },
     ],
-    stack: ['Python', 'FastAPI', 'LangChain', 'DeepAgents', 'LangGraph', 'React', 'SQL', 'Docker'],
+    stack: ['Python', 'FastAPI', 'DeepAgents', 'LangGraph', 'React', 'SQLite'],
     keywords: [
-      'Agent Harness',
-      'Agent Loop',
-      'Tool Use',
-      'Context Engineering',
-      'Evidence',
-      'Evaluation',
-      'HITL',
+      'Agent Harness', 'Evidence', 'Context Engineering', 'Business Discovery', 'HITL', 'Research',
     ],
     visuals: [
       {
-        src: assetUrl('images/decision-research-agent/research-workspace-overview.png'),
-        alt: 'DRA合成客服选型案例，展示知识助手与自动退款的方案比较、研究结论及支持资料',
-        caption: '内置合成案例：先看客服试点推荐，再比较两种方案并阅读完整报告。',
+        src: assetUrl('images/decision-research-agent/discovery.png'),
+        width: 1440,
+        height: 980,
+        alt: 'DRA 业务脉络显示发票调查的竞争解释和关键证据',
+        caption: '本地案头的合成案例：围绕绿单是否退出人工复核整理调查起点。',
         state: 'overview',
       },
       {
-        src: assetUrl('images/decision-research-agent/research-evidence-review.png'),
-        alt: 'DRA结论与支持资料并排的来源阅读界面',
-        caption: '来源阅读：从一条研究结论打开对应资料，核对摘要与全文。',
+        src: assetUrl('images/decision-research-agent/evolved.png'),
+        width: 1440,
+        height: 980,
+        alt: 'DRA 业务脉络随发票补件变化的候选与证据',
+        caption: '补件进入后，核对事件记录和款项归属，并保留其他发票仍待查的边界。',
         state: 'normal',
       },
       {
-        src: assetUrl('images/decision-research-agent/research-blocked-recovery.png'),
-        alt: 'DRA合成案例显示资料权限未确认，本次报告暂不交付',
-        caption: '待确认事项：政策资料权限未确认，保留已有资料并说明下一步。',
+        src: assetUrl('images/decision-research-agent/draft.png'),
+        width: 1440,
+        height: 980,
+        alt: 'DRA 将诊断建议整理为可编辑的人工工作稿',
+        caption: '把证据和下一步写进工作稿，由操作者核对、编辑与交接。',
         state: 'blocked',
       },
     ],
     githubUrl: 'https://github.com/iTao-AI/decision-research-agent',
     releaseUrl:
-      'https://github.com/iTao-AI/decision-research-agent/releases/tag/v0.1.9',
-    releaseLabel: 'v0.1.9',
+      'https://github.com/iTao-AI/decision-research-agent/releases/tag/v0.2.2',
+    releaseLabel: 'v0.2.2',
+    tourUrl: 'https://itao-ai.github.io/decision-research-agent/',
     publicSource: {
-      commit: 'f40cde0be00bf55cf32c4eadbd2e62123f9e4035',
-      guidePath: 'README_CN.md',
+      commit: '66d0e44ceb4a2e09fe0086207925ee79c05f656c',
+      guidePath: 'docs/operations/desk-vision-v4.md',
       summary:
-        '当前源码提供客服试点选型的静态演示：比较方案、打开已关联资料并阅读完整报告。真实研究通过CLI或API发起；展示图片不证明该合成结论由实时模型生成。',
+        'Vision Desk 包含收件、业务脉络、分角色访谈、诊断和可编辑工作稿；发布证据包含真实模型对合成发票材料的研判。',
+      scope: 'release',
     },
-    captureCommit: 'f40cde0be00bf55cf32c4eadbd2e62123f9e4035',
+    captureCommit: '66d0e44ceb4a2e09fe0086207925ee79c05f656c',
     boundary:
-      '页面展示来自公开仓库内的确定性演示，不代表线上服务、真实客户研究或市场准确率。',
+      '界面来自本地案头；发票为合成业务材料，历史真实模型运行的候选仍需人工复核。',
     accent: 'blue',
   },
   {
@@ -201,9 +207,11 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/iTao-AI/night-voyager',
     releaseUrl: 'https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6',
     releaseLabel: 'v0.1.6',
+    tourUrl: 'https://itao-ai.github.io/night-voyager/',
     publicSource: {
       commit: 'd11d31808e5a5c7d16d55350d6e6e4cd98c89422',
       guidePath: 'docs/operations/customer-revision-recovery.md',
+      scope: 'current-source',
       summary:
         '在合成场景中调整同一客户案例的已确认预算，重新规划并取得新的顾问审核与家长同意；执行受阻后，可读取和复制已保存的重新评估交接摘要，原执行保持停止。',
     },
@@ -262,6 +270,8 @@ export const projects: Project[] = [
     visuals: [
       {
         src: assetUrl('images/multimodal-knowledge-engine/compiled-library-viewer.png'),
+        width: 2880,
+        height: 1800,
         alt: 'MKE离线资料查看器，显示资料列表、已提取文本、页码与可复制引用',
         caption: '仓库测试资料生成的离线查看器：选资料、读完整存储文本、复制带来源的引用。',
         state: 'overview',
@@ -283,9 +293,11 @@ export const projects: Project[] = [
     releaseUrl:
       'https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7',
     releaseLabel: 'v0.1.7',
+    tourUrl: 'https://itao-ai.github.io/multimodal-knowledge-engine/',
     publicSource: {
       commit: 'a7112a41727f27d6908191c63d5e1fe6f86f0510',
       guidePath: 'docs/how-to/view-compiled-library.md',
+      scope: 'current-source',
       summary:
         '先选择一份资料，再在该来源内查找 Evidence、读取完整文本并核对引用；无匹配时不借用其他来源补齐结果。已验证的导出快照还可生成单文件 HTML 阅读器。',
     },
