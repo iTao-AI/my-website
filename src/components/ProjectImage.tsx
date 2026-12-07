@@ -20,8 +20,8 @@ export function ProjectImage({
           <img
             src={visual.src}
             alt={visual.alt}
-            width="1600"
-            height="1000"
+            width={visual.width ?? 1600}
+            height={visual.height ?? 1000}
             loading={eager ? 'eager' : 'lazy'}
           />
         </a>

@@ -25,6 +25,11 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             <a className="button button--primary" href={project.githubUrl} target="_blank" rel="noreferrer">
               查看 GitHub
             </a>
+            {project.tourUrl && (
+              <a className="button button--secondary" href={project.tourUrl} target="_blank" rel="noreferrer">
+                打开在线导览
+              </a>
+            )}
             <a className="button button--secondary" href={project.releaseUrl} target="_blank" rel="noreferrer">
               Release {project.releaseLabel}
             </a>
@@ -125,8 +130,10 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             </ul>
           </div>
           <div>
-            <h3>公开源码的新流程</h3>
-            <p>以下流程来自 {project.releaseLabel} 之后的公开源码。</p>
+            <h3>操作与源码</h3>
+            <p>{project.publicSource.scope === 'release'
+              ? `以下流程来自稳定版 ${project.releaseLabel}。`
+              : `以下流程来自 ${project.releaseLabel} 之后的公开源码。`}</p>
             <p>{project.publicSource.summary}</p>
             <a href={project.githubUrl} target="_blank" rel="noreferrer">公开源码 ↗</a>
             <a href={`${project.githubUrl}/blob/${project.publicSource.commit}/${project.publicSource.guidePath}`} target="_blank" rel="noreferrer">阅读当前流程指南 ↗</a>

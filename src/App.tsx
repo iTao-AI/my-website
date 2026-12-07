@@ -67,17 +67,15 @@ function App() {
   }, [selectedProject])
 
   useEffect(() => {
-    if (
-      selectedProject ||
-      !window.location.hash.startsWith('#') ||
-      window.location.hash.startsWith('#/')
-    ) {
-      return
-    }
+    const hash = window.location.hash
+    if (selectedProject || !hash.startsWith('#') || hash.startsWith('#/')) return
 
-    window.requestAnimationFrame(() => {
-      document.querySelector(window.location.hash)?.scrollIntoView()
+    const frame = window.requestAnimationFrame(() => {
+      if (window.location.hash === hash) {
+        document.getElementById(hash.slice(1))?.scrollIntoView()
+      }
     })
+    return () => window.cancelAnimationFrame(frame)
   }, [selectedProject])
 
   if (selectedProject) {

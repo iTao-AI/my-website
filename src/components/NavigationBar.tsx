@@ -6,7 +6,7 @@ export function NavigationBar() {
       <div className="site-nav__inner">
         <a className="site-identity" href="#home" aria-label="杨涛的作品集首页">
           <strong>杨涛</strong>
-          <span>AI Agent Engineer</span>
+          <span>AI Native Builder</span>
         </a>
 
         <div className="site-nav__links">

@@ -1,35 +1,23 @@
 export const siteContent = {
   navigation: [
-    { label: '项目', href: '#projects' },
+    { label: '产品案例', href: '#experience' },
     { label: '工作方式', href: '#approach' },
     { label: '关于', href: '#about' },
   ],
   hero: {
     name: '杨涛',
-    role: 'AI Agent 工程师 · 上海',
-    title: '把 AI Agent 做成能推进工作的系统。',
+    role: 'AI Native Builder',
+    title: '让 AI 推进工作，让人看清依据。',
     description:
-      '独立设计并维护三个开源项目：多源研究报告、带来源引用的资料工具，以及留学顾问协作工作台。用Python、FastAPI和React把模型、工具、数据与页面接成完整应用。',
-    primaryAction: '查看旗舰项目',
-    secondaryAction: 'GitHub',
-    proof: [
-      {
-        label: '旗舰项目',
-        value: 'Decision Research Agent',
-        detail: '方案比较、来源回查与报告阅读',
-      },
-      {
-        label: '三个公开项目',
-        value: '源码与稳定 Release',
-        detail: '研究交付、资料工具与业务协作',
-      },
-    ],
+      '我做了三个开源产品，分别帮你查回资料出处、用新证据调整业务判断，以及在条件变化后协同确认下一步。',
+    primaryAction: '试一个案例',
+    secondaryAction: '关于我',
   },
   capability: {
     eyebrow: '三类问题，一套工程判断',
-    title: '从信息进入，到任务推进，再到人工确认。',
+    title: '资料能回查，判断能更新，关键决定有人负责。',
     description:
-      '三个独立项目分别聚焦资料读取、研究报告与咨询协作，展示从问题定义、接口与页面实现，到验证和版本交付的完整实践。',
+      '三个独立产品有一个共同的设计取舍：让 AI 推进已有工作，同时把原始依据、变化和确认人留在同一工作视野。',
     layers: [
       {
         index: '01',
@@ -39,9 +27,9 @@ export const siteContent = {
       },
       {
         index: '02',
-        title: '让任务持续推进',
+        title: '让判断随证据更新',
         project: 'Decision Research Agent',
-        description: '围绕目标组织上下文、工具与研究步骤，并留下可复核的判断过程。',
+        description: '把现场记录、竞争解释和下一步核查放在同一个业务案头。',
       },
       {
         index: '03',
@@ -85,7 +73,7 @@ export const siteContent = {
   contact: {
     eyebrow: 'Contact',
     title: '如果你正在寻找能把 Agent 落到具体工作中的工程师，欢迎联系我。',
-    description: '可以从旗舰项目、公开源码和稳定 Release 开始了解我的工作。',
+    description: '可以先试一个业务案例，再到公开源码核对实现。',
     email: 'tao.i@outlook.com',
     github: 'https://github.com/iTao-AI',
   },

@@ -16,9 +16,11 @@ const publicFiles = [
   'src/App.tsx',
   'src/index.css',
   'src/data/projects.ts',
+  'src/data/productPreviews.ts',
   'src/data/siteContent.ts',
   'src/components/NavigationBar.tsx',
   'src/components/Hero.tsx',
+  'src/components/ProductPreviews.tsx',
   'src/components/FlagshipCaseStudy.tsx',
   'src/components/ComplementaryProjects.tsx',
   'src/components/CapabilityMap.tsx',
@@ -36,6 +38,7 @@ const appText = fileText.get('src/App.tsx')
 const packageText = fileText.get('package.json')
 const firstLayerText = [
   'src/components/Hero.tsx',
+  'src/components/ProductPreviews.tsx',
   'src/components/FlagshipCaseStudy.tsx',
   'src/components/ComplementaryProjects.tsx',
   'src/components/CapabilityMap.tsx',
@@ -52,25 +55,25 @@ const expectedProjects = [
     title: 'Decision Research Agent',
     githubUrl: 'https://github.com/iTao-AI/decision-research-agent',
     releaseUrl:
-      'https://github.com/iTao-AI/decision-research-agent/releases/tag/v0.1.9',
-    releaseLabel: 'v0.1.9',
-    captureCommit: 'f40cde0be00bf55cf32c4eadbd2e62123f9e4035',
-    actions: ['比较方案', '回查来源', '查看待确认项'],
+      'https://github.com/iTao-AI/decision-research-agent/releases/tag/v0.2.2',
+    releaseLabel: 'v0.2.2',
+    captureCommit: '66d0e44ceb4a2e09fe0086207925ee79c05f656c',
+    actions: ['查看初判', '核对补件', '阅读交接稿'],
     assets: [
       [
         'overview',
-        'images/decision-research-agent/research-workspace-overview.png',
-        'docs/assets/console-showcase/research-workspace-overview.png',
+        'images/decision-research-agent/discovery.png',
+        'examples/fieldwork/vision-desk-tour/assets/discovery.png',
       ],
       [
         'normal',
-        'images/decision-research-agent/research-evidence-review.png',
-        'docs/assets/console-showcase/research-evidence-review.png',
+        'images/decision-research-agent/evolved.png',
+        'examples/fieldwork/vision-desk-tour/assets/evolved.png',
       ],
       [
         'blocked',
-        'images/decision-research-agent/research-blocked-recovery.png',
-        'docs/assets/console-showcase/research-blocked-recovery.png',
+        'images/decision-research-agent/draft.png',
+        'examples/fieldwork/vision-desk-tour/assets/draft.png',
       ],
     ],
   },
@@ -140,9 +143,9 @@ const checks = [
     },
   ],
   [
-    'candidate-first hero copy exists',
+    'experience-first hero keeps a visible author identity',
     () =>
-      ['杨涛', 'AI Agent 工程师 · 上海', '把 AI Agent 做成能推进工作的系统。', '查看旗舰项目'].every(
+      ['杨涛', 'AI Native Builder', '让 AI 推进工作，让人看清依据。', '试一个案例'].every(
         (marker) => siteContentText.includes(marker),
       ),
   ],
@@ -181,7 +184,13 @@ const checks = [
     ],
   ]),
   [
-    'homepage sections use editorial case-study components',
+    'homepage introduces the interactive case picker',
+    () => fileText.get('src/components/Hero.tsx').includes('<ProductPreviews />') &&
+      ['周四初判', '打开周五补件', '更新失败时', '没有匹配时', '家长提出预算', '文件准备受阻']
+        .every((action) => fileText.get('src/data/productPreviews.ts').includes(action)),
+  ],
+  [
+    'homepage continues to real product screenshots',
     () =>
       ['FlagshipCaseStudy', 'ComplementaryProjects', 'CapabilityMap'].every((marker) =>
         appText.includes(marker),
@@ -220,7 +229,7 @@ const checks = [
     () =>
       [
         'AI 用来加速实现，判断和结果由我负责。',
-        '从信息进入，到任务推进，再到人工确认。',
+        '资料能回查，判断能更新，关键决定有人负责。',
         '先理解一项具体工作怎样运转',
       ].every((marker) => allPublicText.includes(marker)),
   ],
@@ -277,6 +286,8 @@ if (!existsSync(manifestPath)) {
 } else {
   try {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+    const draSlug = 'decision-research-agent'
+    const mkeSlug = 'multimodal-knowledge-engine'
     const expectedAssets = expectedProjects.flatMap((project) =>
       project.assets.map(([state, publicPath, sourcePath]) => ({
         project: project.slug,
@@ -284,8 +295,8 @@ if (!existsSync(manifestPath)) {
         publicPath,
         sourcePath,
         sourceCommit: project.captureCommit,
-        width: project.slug === 'multimodal-knowledge-engine' && state === 'overview' ? 2880 : 1600,
-        height: project.slug === 'multimodal-knowledge-engine' && state === 'overview' ? 1800 : 1000,
+        width: project.slug === draSlug ? 1440 : project.slug === mkeSlug && state === 'overview' ? 2880 : 1600,
+        height: project.slug === draSlug ? 980 : project.slug === mkeSlug && state === 'overview' ? 1800 : 1000,
         sourceUrl: `${project.githubUrl}/blob/${project.captureCommit}/${sourcePath}`,
       })),
     )
