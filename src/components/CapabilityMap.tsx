@@ -1,8 +1,11 @@
+import { siteContentEn } from '../data/enTranslations'
 import { siteContent } from '../data/siteContent'
+import { useLocale } from '../i18n/useLocale'
 import { SectionReveal } from './SectionReveal'
 
 export function CapabilityMap() {
-  const { capability } = siteContent
+  const { locale } = useLocale()
+  const { capability } = locale === 'en' ? siteContentEn : siteContent
 
   return (
     <section id="approach" className="capability-section">

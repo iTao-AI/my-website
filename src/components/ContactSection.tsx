@@ -1,8 +1,12 @@
+import { siteContentEn, uiCopy } from '../data/enTranslations'
 import { projects } from '../data/projects'
 import { siteContent } from '../data/siteContent'
+import { useLocale } from '../i18n/useLocale'
 
 export function ContactSection() {
-  const { contact } = siteContent
+  const { locale } = useLocale()
+  const { contact } = locale === 'en' ? siteContentEn : siteContent
+  const ui = uiCopy[locale]
 
   return (
     <footer id="contact" className="contact-section">
@@ -28,7 +32,7 @@ export function ContactSection() {
         </div>
       </div>
 
-      <div className="contact-projects" aria-label="公开项目">
+      <div className="contact-projects" aria-label={ui.publicProjectsAria}>
         {projects.map((project, index) => (
           <a key={project.slug} href={`#/projects/${project.slug}`}>
             <span>0{index + 1}</span>

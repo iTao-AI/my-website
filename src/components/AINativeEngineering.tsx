@@ -1,8 +1,11 @@
+import { siteContentEn } from '../data/enTranslations'
 import { siteContent } from '../data/siteContent'
+import { useLocale } from '../i18n/useLocale'
 import { SectionReveal } from './SectionReveal'
 
 export function AINativeEngineering() {
-  const { aiNative } = siteContent
+  const { locale } = useLocale()
+  const { aiNative } = locale === 'en' ? siteContentEn : siteContent
 
   return (
     <section className="ai-native-section">
