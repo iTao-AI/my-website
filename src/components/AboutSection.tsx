@@ -1,8 +1,11 @@
+import { siteContentEn } from '../data/enTranslations'
 import { siteContent } from '../data/siteContent'
+import { useLocale } from '../i18n/useLocale'
 import { SectionReveal } from './SectionReveal'
 
 export function AboutSection() {
-  const { about } = siteContent
+  const { locale } = useLocale()
+  const { about } = locale === 'en' ? siteContentEn : siteContent
 
   return (
     <section id="about" className="about-section">

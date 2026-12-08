@@ -1,4 +1,6 @@
+import { uiCopy } from '../data/enTranslations'
 import type { ProjectVisual } from '../data/projects'
+import { useLocale } from '../i18n/useLocale'
 
 interface ProjectImageProps {
   visual: ProjectVisual
@@ -13,10 +15,13 @@ export function ProjectImage({
   className = '',
   showCaption = true,
 }: ProjectImageProps) {
+  const { locale } = useLocale()
+  const ui = uiCopy[locale]
+
   return (
     <figure className={`project-image ${className}`.trim()}>
       <div className="project-image__viewport">
-        <a href={visual.src} target="_blank" rel="noreferrer" aria-label={`${visual.alt}，打开原图`} title="打开原图">
+        <a href={visual.src} target="_blank" rel="noreferrer" aria-label={`${visual.alt} — ${ui.openOriginalImage}`} title={ui.openOriginalImage}>
           <img
             src={visual.src}
             alt={visual.alt}

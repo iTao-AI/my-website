@@ -1,8 +1,11 @@
+import { siteContentEn } from '../data/enTranslations'
 import { siteContent } from '../data/siteContent'
+import { useLocale } from '../i18n/useLocale'
 import { ProductPreviews } from './ProductPreviews'
 
 export function Hero() {
-  const { hero } = siteContent
+  const { locale } = useLocale()
+  const { hero } = locale === 'en' ? siteContentEn : siteContent
 
   return (
     <section id="home" className="border-b border-[#d8dcd4] bg-[radial-gradient(ellipse_at_top_right,#e6ede4,transparent_65%)]">

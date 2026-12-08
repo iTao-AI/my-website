@@ -9,6 +9,7 @@ import { Hero } from './components/Hero'
 import { NavigationBar } from './components/NavigationBar'
 import { ProjectDetailPage } from './components/ProjectDetailPage'
 import { complementaryProjects, flagshipProject, projects } from './data/projects'
+import { LocaleProvider } from './i18n/LocaleContext'
 
 function getProjectRouteFromHash() {
   const canonicalMatch = window.location.hash.match(/^#\/projects\/([^/?#]+)/)
@@ -39,13 +40,13 @@ function syncProjectRouteFromHash() {
   const route = getProjectRouteFromHash()
 
   if (route.canonicalHash) {
-    window.history.replaceState(null, '', route.canonicalHash)
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${route.canonicalHash}`)
   }
 
   return route.slug
 }
 
-function App() {
+function AppContent() {
   const [projectSlug, setProjectSlug] = useState(syncProjectRouteFromHash)
 
   useEffect(() => {
@@ -100,6 +101,14 @@ function App() {
         <ContactSection />
       </main>
     </>
+  )
+}
+
+function App() {
+  return (
+    <LocaleProvider>
+      <AppContent />
+    </LocaleProvider>
   )
 }
 
